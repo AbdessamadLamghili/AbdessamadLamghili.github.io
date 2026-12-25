@@ -1,14 +1,22 @@
 import { useEffect, useState } from 'react'
 import {
-  ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Award, BrainCircuit, Cloud,
-  Database, GraduationCap, Layers3, MapPin, Moon, Plus, Receipt, Sun,
+  ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, ChevronDown,
+  GraduationCap, MapPin, Moon, Plus, Receipt, Sun,
 } from 'lucide-react'
 import Contact from './components/Contact.jsx'
 import { GithubIcon } from './components/Icons.jsx'
-import { profile, projects, semester } from './portfolio.js'
+import { achievements, profile, projects } from './portfolio.js'
 import portrait from '../images/mon_photo.jpg'
 
-const studyIcons = { cloud: Cloud, data: BrainCircuit, web: Layers3, database: Database }
+const achievementDate = new Intl.DateTimeFormat('fr-FR', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+const sortedAchievements = [...achievements].sort((first, second) => second.date.localeCompare(first.date))
+const recentAchievements = sortedAchievements.slice(0, 3)
+const pastAchievements = sortedAchievements.slice(3)
 
 function Tags({ items }) {
   return (
@@ -43,7 +51,7 @@ function Header() {
         </a>
         <nav className="navigation" aria-label="Navigation principale">
           <a href="#projects">Projets</a>
-          <a href="#skills">Ce semestre</a>
+          <a href="#achievements">Réalisations</a>
           <a href="#education">Parcours</a>
         </nav>
         <div className="header-actions">
@@ -156,30 +164,45 @@ function Projects() {
   )
 }
 
-function Learning() {
+function AchievementList({ items }) {
   return (
-    <section className="learning-section section" id="skills" aria-labelledby="skills-heading">
-      <div className="container">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">Semestre 3 · 2026–2027</p>
-            <h2 id="skills-heading">Ce que j’apprends</h2>
+    <ol className="achievement-list">
+      {items.map(achievement => (
+        <li className="achievement" id={achievement.id} key={achievement.id}>
+          <div className="achievement-meta">
+            <time dateTime={achievement.date}>{achievementDate.format(new Date(achievement.date))}</time>
+            <span className="achievement-type">{achievement.type}</span>
           </div>
+          <div>
+            <h3>{achievement.title}</h3>
+            <p>{achievement.description}</p>
+            {achievement.url && (
+              <a className="text-link" href={achievement.url}>
+                {achievement.linkLabel ?? 'En savoir plus'} <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+function Achievements() {
+  return (
+    <section className="achievements-section section" id="achievements" aria-labelledby="achievements-heading">
+      <div className="container achievements-layout">
+        <div className="section-heading">
+          <h2 id="achievements-heading">Dernières réalisations</h2>
         </div>
-        <div className="study-grid">
-          {semester.map(topic => {
-            const Icon = studyIcons[topic.id]
-            return (
-              <article className="study-card" key={topic.id}>
-                <div className="study-icon"><Icon size={22} strokeWidth={1.65} aria-hidden="true" /></div>
-                <div>
-                  <h3>{topic.title}</h3>
-                  <p>{topic.description}</p>
-                  <Tags items={topic.technologies} />
-                </div>
-              </article>
-            )
-          })}
+        <div id="certifications">
+          <AchievementList items={recentAchievements} />
+          {pastAchievements.length > 0 && (
+            <details className="achievement-archive">
+              <summary>Voir les réalisations précédentes <ChevronDown size={17} aria-hidden="true" /></summary>
+              <AchievementList items={pastAchievements} />
+            </details>
+          )}
         </div>
       </div>
     </section>
@@ -192,34 +215,24 @@ function Education() {
       <div className="section-heading">
         <h2 id="education-heading">Parcours</h2>
       </div>
-      <div className="path-grid">
-        <ol className="timeline">
-          <li>
-            <span className="timeline-icon"><GraduationCap size={22} aria-hidden="true" /></span>
-            <div>
-              <p className="eyebrow">En cours · 2ᵉ année</p>
-              <h3>ENSET Mohammedia</h3>
-              <p>Cycle ingénieur en Big Data &amp; Cloud Computing</p>
-            </div>
-          </li>
-          <li>
-            <span className="timeline-icon"><GraduationCap size={22} aria-hidden="true" /></span>
-            <div>
-              <p className="eyebrow">2023–2025</p>
-              <h3>Classes préparatoires</h3>
-              <p>Technologie et sciences industrielles (TSI)</p>
-            </div>
-          </li>
-        </ol>
-        <aside className="certification" id="certifications" aria-labelledby="certification-heading">
-          <div className="certification-icon"><Award size={26} strokeWidth={1.65} aria-hidden="true" /></div>
+      <ol className="timeline">
+        <li>
+          <span className="timeline-icon"><GraduationCap size={22} aria-hidden="true" /></span>
           <div>
-            <p className="eyebrow">Certification · Déc. 2026</p>
-            <h3 id="certification-heading">OCI Foundations Associate</h3>
-            <p>Oracle Cloud Infrastructure</p>
+            <p className="eyebrow">En cours · 2ᵉ année</p>
+            <h3>ENSET Mohammedia</h3>
+            <p>Cycle ingénieur en Big Data &amp; Cloud Computing</p>
           </div>
-        </aside>
-      </div>
+        </li>
+        <li>
+          <span className="timeline-icon"><GraduationCap size={22} aria-hidden="true" /></span>
+          <div>
+            <p className="eyebrow">2023–2025</p>
+            <h3>Classes préparatoires</h3>
+            <p>Technologie et sciences industrielles (TSI)</p>
+          </div>
+        </li>
+      </ol>
     </section>
   )
 }
@@ -245,7 +258,7 @@ export default function App() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <Projects />
-        <Learning />
+        <Achievements />
         <Education />
         <Contact />
       </main>

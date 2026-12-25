@@ -1,19 +1,21 @@
-# React + Vite
+# Portfolio d’Abdessamad Lamghili
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Portfolio React et Vite, publié sur [GitHub Pages](https://abdessamadlamghili.github.io/).
 
-Currently, two official plugins are available:
+## Mettre à jour le contenu
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Le fichier `src/portfolio.js` contient les projets sélectionnés et la liste `achievements`. Pour ajouter une réalisation, ajouter une entrée avec un identifiant unique, sa date au format `AAAA-MM-JJ`, son type, son titre et une courte description. Les champs `url` et `linkLabel` sont facultatifs. Le site classe les entrées par date et affiche les plus anciennes dans « Voir les réalisations précédentes ».
 
-## React Compiler
+Les technologies des projets se renseignent dans leur liste `technologies`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Développement et publication
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
-
-
+```sh
+npm ci
 npm run dev
+npm run lint
+npm run build
+npm run deploy
+```
+
+`npm run deploy` publie le build sur la branche `gh-pages` avec un accès Git au dépôt. Le formulaire utilise `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID` et `VITE_EMAILJS_PUBLIC_KEY` depuis l’environnement ou un fichier `.env.local`. Sans cette configuration, le bouton ouvre le client e-mail.

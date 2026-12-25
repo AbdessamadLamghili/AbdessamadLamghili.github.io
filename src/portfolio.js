@@ -35,29 +35,21 @@ export const projects = [
   },
 ]
 
-export const semester = [
+export const achievements = [
   {
-    id: 'cloud',
-    title: 'Virtualisation & cloud',
-    description: 'Machines virtuelles, conteneurs, réseau et gestion des accès dans OCI.',
-    technologies: ['Oracle Cloud (OCI)', 'Docker', 'Docker Compose', 'VirtualBox'],
+    id: 'mongodb-crud',
+    date: '2026-12-24',
+    type: 'Badge',
+    title: 'CRUD Operations in MongoDB',
+    description: 'MongoDB University · Création, recherche, mise à jour et suppression de documents.',
+    url: 'https://learn.mongodb.com/courses/crud-operations-in-mongodb/',
+    linkLabel: 'Voir le programme',
   },
   {
-    id: 'data',
-    title: 'Machine learning',
-    description: 'Implémenter des modèles de régression et de classification, puis évaluer leurs prédictions.',
-    technologies: ['Python', 'NumPy', 'scikit-learn', 'Jupyter'],
-  },
-  {
-    id: 'web',
-    title: 'Développement & conception',
-    description: 'Développer des API REST et structurer des applications avec UML et les design patterns.',
-    technologies: ['Node.js', 'React', 'Java', 'UML'],
-  },
-  {
-    id: 'database',
-    title: 'Données & NoSQL',
-    description: 'Manipuler des documents MongoDB, explorer Redis et valider des documents XML.',
-    technologies: ['MongoDB', 'Redis', 'XML', 'DTD / XSD'],
+    id: 'oci-foundations',
+    date: '2026-12-11',
+    type: 'Certification',
+    title: 'OCI Foundations Associate',
+    description: 'Oracle Cloud Infrastructure · Calcul, réseau, stockage et gestion des accès.',
   },
 ]
